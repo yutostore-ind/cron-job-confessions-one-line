@@ -6,8 +6,15 @@ const MAX_ENTRY_CHARS = 140;
 const entry =
   "I meant monthly, but I read * * * * * as a five-star rating; 43,200 runs later, the database is asking for overtime.";
 
-if (entry.length === 0 || entry.length > MAX_ENTRY_CHARS) {
-  throw new Error(`entry must be 1-${MAX_ENTRY_CHARS} characters, got ${entry.length}`);
+const charCount = [...entry].length;
+if (charCount === 0 || charCount > MAX_ENTRY_CHARS) {
+  throw new Error(`entry must be 1-${MAX_ENTRY_CHARS} characters, got ${charCount}`);
+}
+if (entry.trim().length === 0) {
+  throw new Error("entry must not be only white space");
+}
+if (/[\r\n]/.test(entry)) {
+  throw new Error("entry must be exactly one line, with no newline characters");
 }
 
 const outputPath = "/output/entry.txt";
